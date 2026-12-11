@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08131d"><title>GENECARE: The Genetic Mystery</title>
+<style>
+:root{--bg:#08131d;--panel:#102333;--panel2:#173449;--line:#2b5366;--cyan:#66e0d0;--amber:#ffc86b;--text:#eaf7f7;--muted:#9db7c2;--pink:#ff8e9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b4655 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;min-height:100vh;padding:12px 13px 30px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #244252;padding:6px 2px 12px}.brand{font-weight:900;letter-spacing:2px}.brand small{display:block;color:var(--cyan);font-size:9px;letter-spacing:2px}.hud{display:flex;gap:8px}.chip{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:6px 9px;color:var(--amber)}
+.screen{display:none}.screen.active{display:block}.intro{padding:28px 8px 18px}.kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.intro h1{font-size:clamp(32px,9vw,52px);line-height:.98;margin:10px 0}.intro p{color:var(--muted);line-height:1.6;font-size:14px;max-width:500px}
+.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--cyan);color:#06232a;font-weight:900}.btn.alt{background:#203e50;color:var(--text);border:1px solid #3a6577}.btn.gold{background:var(--amber);color:#352309}.btn:disabled{opacity:.4;cursor:not-allowed}
+.splash{height:190px;border:1px solid #315c6a;border-radius:20px;background:linear-gradient(145deg,#163e4c,#0c1e2d 70%);position:relative;overflow:hidden;display:grid;place-items:center;margin:18px 0}.dna{font-size:105px;filter:drop-shadow(0 0 18px #59e2d477);animation:float 3s ease-in-out infinite}.scan{position:absolute;left:0;right:0;height:2px;background:#72f2d6aa;box-shadow:0 0 14px #72f2d6;animation:scan 3.5s linear infinite}@keyframes float{50%{transform:translateY(-9px) rotate(5deg)}}@keyframes scan{from{top:0}to{top:100%}}
+.roomtop{display:flex;justify-content:space-between;align-items:center;margin:16px 0 9px}.roomtop h2{margin:0;font-size:19px}.muted{color:var(--muted);font-size:12px}
+.scene{height:340px;border:1px solid #315568;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(#132d3b 0 54%,#0d1c29 54%);box-shadow:inset 0 0 45px #0008}
+.window{position:absolute;left:7%;top:9%;width:29%;height:32%;border:5px solid #345b6c;border-radius:7px;background:linear-gradient(135deg,#173e56,#081b2a);box-shadow:0 0 22px #55c9d733}.window:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #345b6c}.window:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px solid #345b6c}
+.shelf{position:absolute;right:6%;top:10%;width:29%;height:36%;border-bottom:7px solid #456274;background:linear-gradient(90deg,transparent 0 8%,#345468 8% 13%,transparent 13% 40%,#345468 40% 46%,transparent 46% 75%,#345468 75% 81%,transparent 81%);}.shelf:after{content:"🧪  🧬  🧫";position:absolute;top:3px;left:0;font-size:22px;letter-spacing:1px}
+.desk{position:absolute;bottom:21%;left:13%;width:74%;height:17%;background:linear-gradient(#496678,#233d4d);border-radius:7px 7px 2px 2px;box-shadow:0 9px 0 #142735}.desk:before{content:"";position:absolute;left:8%;right:8%;top:100%;height:44px;background:linear-gradient(90deg,#172b38 0 8%,transparent 8% 92%,#172b38 92%)}
+.hot{position:absolute;border:1px solid #8ae9dd99;background:#0a202bc9;border-radius:12px;padding:7px 9px;font-size:12px;box-shadow:0 0 15px #51d6ca33;backdrop-filter:blur(4px)}.hot b{color:var(--cyan)}.hot:active{transform:scale(.95)}#h1{left:9%;top:18%}#h2{right:8%;top:20%}#h3{left:39%;bottom:26%}#h4{right:8%;bottom:8%}
+.scenehint{position:absolute;left:10px;bottom:8px;font-size:10px;color:#a9c5cf;background:#081722bb;padding:5px 8px;border-radius:7px}
+.panel{margin-top:13px;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#122b3a,#0d1e2c)}.panel h3{margin:0 0 7px;font-size:15px}.inventory{display:flex;gap:7px;flex-wrap:wrap;min-height:35px}.item{border:1px solid #426b78;border-radius:9px;padding:7px 9px;background:#173747;font-size:12px}.item.found{border-color:var(--amber);color:var(--amber)}
+.overlay{position:fixed;inset:0;background:#02080dcc;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.overlay.show{display:flex}.modal{width:min(100%,560px);background:#102637;border:1px solid #477080;border-radius:20px;padding:18px;box-shadow:0 15px 60px #000a;max-height:85vh;overflow:auto}.modal h2{margin:0 0 8px}.modal p{color:#c2d6dc;line-height:1.55;font-size:14px}.modal .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.progress{height:6px;background:#1b3949;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:var(--cyan);transition:width .3s}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:9px}.evidence{padding:12px;border:1px solid #426474;background:#173449;border-radius:12px;text-align:left;min-height:75px}.evidence.selected{outline:2px solid var(--amber);background:#3c3526}.evidence.done{border-color:var(--cyan);opacity:.75}.connect{padding:12px;background:#0d202d;border:1px dashed #477080;border-radius:12px;margin:12px 0;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#e6fff8;color:#09252a;padding:10px 15px;border-radius:30px;font-weight:800;font-size:13px;display:none;z-index:9;white-space:nowrap}.toast.show{display:block}
+@media(max-width:430px){.scene{height:315px}.hot{font-size:11px;padding:6px 7px}.splash{height:160px}.hud .chip{font-size:10px}}
+</style></head>
+<body><div class="app">
+<header><div class="brand">GENECARE<small>THE GENETIC MYSTERY</small></div><div class="hud"><span class="chip" id="points">★ 000</span><span class="chip" id="cluecount">🔎 0/4</span></div></header>
+
+<section id="start" class="screen active">
+ <div class="intro"><div class="kicker">CLASSIFIED • GENETIC INVESTIGATION UNIT</div><h1>THE<br><span style="color:var(--cyan)">GENETIC</span><br>MYSTERY</h1><p>Sebuah berkas misterius ditemukan di laboratorium. Jelajahi ruangan, temukan barang bukti, lalu hubungkan petunjuk untuk membuka rahasia di balik setiap kasus.</p><button class="btn" onclick="begin()">MASUK LABORATORIUM →</button></div>
+ <div class="splash"><div class="scan"></div><div class="dna">🧬</div></div>
+ <div class="muted">GAME PETUALANGAN • POINT & CLICK • BISA DIMAINKAN DI HP</div>
+</section>
+
+<section id="play" class="screen">
+ <div class="roomtop"><div><div class="kicker" id="chapter">KASUS 01 • RUANG ANALISIS</div><h2 id="roomname">Laboratorium Genetika</h2></div><button class="btn alt" onclick="showBoard()">📁 Papan Bukti</button></div>
+ <div class="progress"><span id="prog"></span></div>
+ <div class="scene">
+  <div class="window"></div><div class="shelf"></div><div class="desk"></div>
+  <button class="hot" id="h1" onclick="inspect('microscope')">🔬 <b>Mikroskop</b></button>
+  <button class="hot" id="h2" onclick="inspect('file')">📂 <b>Arsip</b></button>
+  <button class="hot" id="h3" onclick="inspect('sample')">🧫 <b>Sampel</b></button>
+  <button class="hot" id="h4" onclick="inspect('terminal')">💻 <b>Terminal</b></button>
+  <div class="scenehint">KETUK BENDA UNTUK MEMERIKSA</div>
+ </div>
+ <div class="panel"><div class="row"><h3>🎒 Tas barang bukti</h3><span class="muted" id="baglabel">Belum ada bukti</span></div><div class="inventory" id="bag"><span class="muted">Petunjuk yang ditemukan akan tersimpan di sini.</span></div></div>
+ <div class="panel"><h3>🎯 Tujuan misi</h3><p class="muted" id="objective">Periksa semua benda di laboratorium dan kumpulkan empat petunjuk.</p></div>
+</section>
+
+<section id="boardScreen" class="screen">
+ <div class="roomtop"><div><div class="kicker">MEJA INVESTIGASI</div><h2>Hubungkan Bukti</h2></div><button class="btn alt" onclick="backRoom()">← Kembali</button></div>
+ <p class="muted">Ketuk dua kartu bukti yang menurutmu saling berhubungan. Pilih pasangan yang tepat untuk menyusun kesimpulan.</p>
+ <div class="board" id="board"></div><div class="connect" id="connectText">Pilih satu bukti, lalu pilih bukti pasangannya.</div>
+ <button class="btn gold" id="solveBtn" onclick="solve()" disabled>ANALISIS BUKTI</button>
+</section>
+
+<section id="ending" class="screen">
+ <div class="intro"><div class="kicker">CASE FILE CLOSED</div><h1 style="font-size:38px">MISI<br><span style="color:var(--cyan)">SELESAI</span></h1><div class="splash"><div class="dna">🏆</div></div><h2 id="endTitle">Kasus terpecahkan!</h2><p id="endText"></p><button class="btn" onclick="restart()">MAIN LAGI</button></div>
+</section>
+</div>
+
+<div class="overlay" id="modal"><div class="modal"><div class="kicker" id="modalTag">BARANG BUKTI</div><h2 id="modalTitle"></h2><p id="modalText"></p><div class="actions" id="modalActions"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const evidence=[
+ {id:'gene',name:'Kartu gen',icon:'🧬',desc:'Catatan menunjukkan bahwa talasemia berkaitan dengan perubahan pada gen yang mengatur pembentukan rantai hemoglobin.',kind:'Gen'},
+ {id:'blood',name:'Laporan darah',icon:'🩸',desc:'Laporan pembelajaran menyebutkan hemoglobin berperan membawa oksigen. Pada talasemia, produksi hemoglobin dapat terganggu.',kind:'Darah'},
+ {id:'family',name:'Catatan keluarga',icon:'📜',desc:'Berkas keluarga digunakan untuk mempelajari kemungkinan pola pewarisan. Riwayat keluarga saja tidak dapat memastikan diagnosis.',kind:'Riwayat'},
+ {id:'counsel',name:'Panduan konseling',icon:'🩺',desc:'Informasi risiko genetik sebaiknya dibahas melalui konseling dan pemeriksaan bersama tenaga kesehatan.',kind:'Panduan'}
+];
+let found=[],selected=[],score=0,caseNo=1;
+const objects={
+ microscope:{title:'Mikroskop digital',text:'Di bawah mikroskop, kamu menemukan gambar sel darah merah dan catatan kecil: “Perhatikan protein pembawa oksigen.”',clue:'blood',extra:'Catatan ini mengarah pada fungsi hemoglobin.'},
+ file:{title:'Arsip keluarga',text:'Sebuah map berisi catatan silsilah keluarga untuk pembelajaran pewarisan sifat. Ada pesan: “Jangan menyimpulkan hanya dari riwayat keluarga.”',clue:'family',extra:'Riwayat keluarga dapat menjadi petunjuk, bukan diagnosis.'},
+ sample:{title:'Sampel laboratorium',text:'Label sampel bertuliskan: “Talasemia — gangguan genetik yang memengaruhi produksi rantai hemoglobin.”',clue:'gene',extra:'Kata kunci: gen dan pembentukan hemoglobin.'},
+ terminal:{title:'Terminal konseling',text:'Komputer menampilkan panduan: “Informasi genetik perlu dipahami dengan tepat. Pemeriksaan dan konseling dilakukan oleh tenaga kesehatan.”',clue:'counsel',extra:'Keputusan kesehatan tidak dibuat hanya dari permainan.'}
+};
+function screen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function begin(){screen('play');update()}
+function inspect(id){let o=objects[id],already=found.includes(o.clue);openModal('OBJEK DITEMUKAN',o.title,o.text+(already?'<br><br><i>Petunjuk ini sudah ada di tas bukti.</i>':''),already?[['TUTUP',closeModal,'alt']]:[['AMBIL PETUNJUK',()=>collect(o.clue),'gold'],['TUTUP',closeModal,'alt']])}
+function openModal(tag,title,text,buttons){document.getElementById('modalTag').textContent=tag;document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').innerHTML=text;let a=document.getElementById('modalActions');a.innerHTML='';buttons.forEach(([label,fn,cls])=>{let b=document.createElement('button');b.className='btn '+(cls||'');b.textContent=label;b.onclick=fn;a.appendChild(b)});document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function collect(id){if(!found.includes(id)){found.push(id);score+=25;toast('Petunjuk masuk ke tas bukti +25');}closeModal();update();if(found.length===4){document.getElementById('objective').textContent='Semua bukti terkumpul! Buka papan bukti untuk menghubungkan petunjuk.';setTimeout(showBoard,450)}}
+function update(){document.getElementById('points').textContent='★ '+String(score).padStart(3,'0');document.getElementById('cluecount').textContent='🔎 '+found.length+'/4';document.getElementById('prog').style.width=(found.length/4*100)+'%';document.getElementById('baglabel').textContent=found.length+' bukti';let bag=document.getElementById('bag');bag.innerHTML=found.length?found.map(id=>{let e=evidence.find(x=>x.id===id);return `<span class="item found">${e.icon} ${e.name}</span>`}).join(''):'<span class="muted">Petunjuk yang ditemukan akan tersimpan di sini.</span>'}
+function showBoard(){if(found.length<4){toast('Temukan semua 4 petunjuk dulu!');return}screen('boardScreen');let board=document.getElementById('board');board.innerHTML='';evidence.forEach(e=>{let b=document.createElement('button');b.className='evidence'+(selected.includes(e.id)?' selected':'');b.innerHTML=e.icon+' <b>'+e.name+'</b><br><small class="muted">'+e.kind+'</small>';b.onclick=()=>selectEvidence(e.id);board.appendChild(b)});document.getElementById('connectText').textContent=selected.length===0?'Pilih satu bukti, lalu pilih bukti pasangannya.':selected.length===1?'Sekarang pilih bukti kedua.':'Dua bukti dipilih. Tekan Analisis Bukti.';document.getElementById('solveBtn').disabled=selected.length!==2}
+function selectEvidence(id){if(selected.includes(id)){selected=selected.filter(x=>x!==id)}else if(selected.length<2){selected.push(id)}else{selected=[id]}showBoard()}
+function solve(){if(selected.length!==2)return;let pair=selected.slice().sort().join(',');if(pair==='blood,gene'){score+=100;openModal('ANALISIS BERHASIL','Hubungan bukti ditemukan!','Tepat. Gen tertentu berperan dalam pembentukan rantai hemoglobin. Jika perubahan gen memengaruhi proses ini, produksi hemoglobin dapat terganggu seperti pada talasemia.<br><br><b>Kesimpulan:</b> talasemia merupakan kelainan genetik, bukan penyakit menular.',[['TUTUP LAPORAN',finish,'gold']])}else{score=Math.max(0,score-10);selected=[];showBoard();toast('Belum cocok. Baca kembali deskripsi bukti. -10 poin')}}
+function finish(){closeModal();screen('ending');document.getElementById('points').textContent='★ '+String(score).padStart(3,'0');document.getElementById('endText').textContent='Kamu berhasil menjelajahi laboratorium, mengumpulkan empat petunjuk, dan menghubungkan gen dengan fungsi hemoglobin. Skor akhir: '+score+' poin. Ingat, game ini untuk belajar konsep genetika, bukan untuk mendiagnosis penyakit.';document.getElementById('endTitle').textContent='Kasus 01: Kode Hemoglobin'}
+function backRoom(){screen('play')}
+function restart(){found=[];selected=[];score=0;update();document.getElementById('objective').textContent='Periksa semua benda di laboratorium dan kumpulkan empat petunjuk.';screen('start')}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1900)}
+</script></body></html>
